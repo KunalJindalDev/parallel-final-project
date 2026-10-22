@@ -1,0 +1,11 @@
+{
+  "workload": "strings-ascii",
+  "seed": 1,
+  "size_mb": 256,
+  "bytes": 268437458,
+  "records": 295893,
+  "avg_record_bytes": 907.2,
+  "generator_version": 1,
+  "workers": 4,
+  "file": "strings-ascii-256mb.ndjson"
+}

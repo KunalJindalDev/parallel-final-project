@@ -1,0 +1,174 @@
+
+Currently Loaded Modules:
+  1) autotools   4) ohpc           7) ucx/1.15.0
+  2) prun/2.2    5) gnu12/12.4.0   8) libfabric/1.19.0
+  3) cuda        6) hwloc/2.7.2    9) openmpi4/4.1.6
+
+ 
+
+g++ -o src/main_bench.omp.o -c -O3 -std=c++17 -g -Wall -Wextra -I./include -I./third_party -fopenmp src/main_bench.cpp
+g++ -o src/simdjson_ref.omp.o -c -O3 -std=c++17 -g -Wall -Wextra -I./include -I./third_party -fopenmp src/simdjson_ref.cpp
+g++ -o src/common.serial.o -c -O3 -std=c++17 -g -Wall -Wextra -I./include -I./third_party src/common.cpp
+g++ -o src/number.serial.o -c -O3 -std=c++17 -g -Wall -Wextra -I./include -I./third_party src/number.cpp
+g++ -o src/strings.serial.o -c -O3 -std=c++17 -g -Wall -Wextra -I./include -I./third_party src/strings.cpp
+g++ -o src/stage1_scalar.serial.o -c -O3 -std=c++17 -g -Wall -Wextra -I./include -I./third_party src/stage1_scalar.cpp
+g++ -o src/stage2.serial.o -c -O3 -std=c++17 -g -Wall -Wextra -I./include -I./third_party src/stage2.cpp
+g++ -o src/stage1_avx2.simd.o -c -O3 -std=c++17 -g -Wall -Wextra -I./include -I./third_party -fopenmp -march=native src/stage1_avx2.cpp
+g++ -o src/ndjson.omp.o -c -O3 -std=c++17 -g -Wall -Wextra -I./include -I./third_party -fopenmp src/ndjson.cpp
+g++ -O3 -std=c++17 -DNDEBUG -c third_party/simdjson.cpp -o third_party/simdjson.o
+g++ -O3 -g -fopenmp -o bench_ndjson src/main_bench.omp.o src/simdjson_ref.omp.o src/common.serial.o src/number.serial.o src/strings.serial.o src/stage1_scalar.serial.o src/stage2.serial.o src/stage1_avx2.simd.o src/ndjson.omp.o third_party/simdjson.o -lm
+g++ -o tests/test_parser.omp.o -c -O3 -std=c++17 -g -Wall -Wextra -I./include -I./third_party -fopenmp tests/test_parser.cpp
+g++ -O3 -g -fopenmp -o test_parser tests/test_parser.omp.o src/simdjson_ref.omp.o src/common.serial.o src/number.serial.o src/strings.serial.o src/stage1_scalar.serial.o src/stage2.serial.o src/stage1_avx2.simd.o src/ndjson.omp.o third_party/simdjson.o -lm
+gcc -O3 -fopenmp -march=native -o stream tools/stream.c -lm
+[strings] unescape and UTF-8
+[ndjson] blank lines, CRLF, errors, chunking, determinism
+3370 checks passed, 0 failed
+results -> results/arc-318558
+generating small, medium, large, strings-ascii, strings-utf8, numbers, float17, deep
+== E7 correctness check (omp-simd, 16 threads)
+  check    omp-simd          small          T=16    1.6237 GB/s     90.6 ns/rec  PASS
+  check    omp-simd          medium         T=16    1.6541 GB/s    452.6 ns/rec  PASS
+  check    omp-simd          large          T=16    1.9311 GB/s   3414.7 ns/rec  PASS
+  check    omp-simd          strings-ascii  T=16    3.8072 GB/s    238.3 ns/rec  PASS
+  check    omp-simd          strings-utf8   T=16    2.2710 GB/s    243.4 ns/rec  PASS
+  check    omp-simd          numbers        T=16    2.7388 GB/s    478.3 ns/rec  PASS
+  check    omp-simd          float17        T=16    2.3346 GB/s    682.7 ns/rec  PASS
+  check    omp-simd          deep           T=16    1.2917 GB/s    441.3 ns/rec  PASS
+== E1 single-thread modes
+  single   serial-scalar     small          T=1     0.3055 GB/s    481.5 ns/rec  PASS
+  single   serial-simd       small          T=1     0.5036 GB/s    292.0 ns/rec  PASS
+  single   simdjson-dom      small          T=1     0.5503 GB/s    267.3 ns/rec  PASS
+  single   simdjson-stream   small          T=1     0.8544 GB/s    172.1 ns/rec  PASS
+  single   serial-scalar     medium         T=1     0.2562 GB/s   2922.3 ns/rec  PASS
+  single   serial-simd       medium         T=1     0.3965 GB/s   1888.2 ns/rec  PASS
+  single   simdjson-dom      medium         T=1     0.6148 GB/s   1217.8 ns/rec  PASS
+  single   simdjson-stream   medium         T=1     0.6579 GB/s   1138.0 ns/rec  PASS
+  single   serial-scalar     large          T=1     0.3027 GB/s  21784.0 ns/rec  PASS
+  single   serial-simd       large          T=1     0.4577 GB/s  14406.9 ns/rec  PASS
+  single   simdjson-dom      large          T=1     0.7323 GB/s   9005.3 ns/rec  PASS
+  single   simdjson-stream   large          T=1     0.7202 GB/s   9156.3 ns/rec  PASS
+  single   serial-scalar     strings-ascii  T=1     0.2916 GB/s   3111.5 ns/rec  PASS
+  single   serial-simd       strings-ascii  T=1     0.5559 GB/s   1632.0 ns/rec  PASS
+  single   simdjson-dom      strings-ascii  T=1     0.8929 GB/s   1016.2 ns/rec  PASS
+  single   simdjson-stream   strings-ascii  T=1     0.9385 GB/s    966.7 ns/rec  PASS
+  single   serial-scalar     strings-utf8   T=1     0.2682 GB/s   2060.9 ns/rec  PASS
+  single   serial-simd       strings-utf8   T=1     0.4223 GB/s   1309.0 ns/rec  PASS
+  single   simdjson-dom      strings-utf8   T=1     1.0640 GB/s    519.5 ns/rec  PASS
+  single   simdjson-stream   strings-utf8   T=1     1.2853 GB/s    430.1 ns/rec  PASS
+  single   serial-scalar     numbers        T=1     0.2543 GB/s   5151.1 ns/rec  PASS
+  single   serial-simd       numbers        T=1     0.3590 GB/s   3648.6 ns/rec  PASS
+  single   simdjson-dom      numbers        T=1     0.5617 GB/s   2331.8 ns/rec  PASS
+  single   simdjson-stream   numbers        T=1     0.5711 GB/s   2293.4 ns/rec  PASS
+  single   serial-scalar     float17        T=1     0.1656 GB/s   9623.8 ns/rec  PASS
+  single   serial-simd       float17        T=1     0.2088 GB/s   7635.5 ns/rec  PASS
+  single   simdjson-dom      float17        T=1     0.6174 GB/s   2581.6 ns/rec  PASS
+  single   simdjson-stream   float17        T=1     0.6364 GB/s   2504.5 ns/rec  PASS
+  single   serial-scalar     deep           T=1     0.2649 GB/s   2152.5 ns/rec  PASS
+  single   serial-simd       deep           T=1     0.3384 GB/s   1684.5 ns/rec  PASS
+  single   simdjson-dom      deep           T=1     0.4553 GB/s   1252.1 ns/rec  PASS
+  single   simdjson-stream   deep           T=1     0.4908 GB/s   1161.6 ns/rec  PASS
+== E3 strong scaling
+  strong   omp-scalar        small          T=1     0.3088 GB/s    476.3 ns/rec  PASS
+  strong   omp-scalar        small          T=2     0.5965 GB/s    246.6 ns/rec  PASS
+  strong   omp-scalar        small          T=4     1.2297 GB/s    119.6 ns/rec  PASS
+  strong   omp-scalar        small          T=8     2.3565 GB/s     62.4 ns/rec  PASS
+  strong   omp-scalar        small          T=16    4.9929 GB/s     29.5 ns/rec  PASS
+  strong   omp-simd          small          T=1     0.5028 GB/s    292.5 ns/rec  PASS
+  strong   omp-simd          small          T=2     0.9525 GB/s    154.4 ns/rec  PASS
+  strong   omp-simd          small          T=4     1.8964 GB/s     77.6 ns/rec  PASS
+  strong   omp-simd          small          T=8     3.6911 GB/s     39.8 ns/rec  PASS
+  strong   omp-simd          small          T=16    6.8779 GB/s     21.4 ns/rec  PASS
+  strong   simdjson-dom-omp  small          T=1     0.5498 GB/s    267.5 ns/rec  PASS
+  strong   simdjson-dom-omp  small          T=2     1.0995 GB/s    133.8 ns/rec  PASS
+  strong   simdjson-dom-omp  small          T=4     2.2038 GB/s     66.7 ns/rec  PASS
+  strong   simdjson-dom-omp  small          T=8     4.3460 GB/s     33.8 ns/rec  PASS
+  strong   simdjson-dom-omp  small          T=16    8.7665 GB/s     16.8 ns/rec  PASS
+  strong   omp-scalar        medium         T=1     0.2585 GB/s   2896.9 ns/rec  PASS
+  strong   omp-scalar        medium         T=2     0.5012 GB/s   1493.8 ns/rec  PASS
+  strong   omp-scalar        medium         T=4     0.9891 GB/s    756.9 ns/rec  PASS
+  strong   omp-scalar        medium         T=8     1.9301 GB/s    387.9 ns/rec  PASS
+  strong   omp-scalar        medium         T=16    3.7634 GB/s    198.9 ns/rec  PASS
+  strong   omp-simd          medium         T=1     0.3978 GB/s   1882.3 ns/rec  PASS
+  strong   omp-simd          medium         T=2     0.7742 GB/s    967.1 ns/rec  PASS
+  strong   omp-simd          medium         T=4     1.5224 GB/s    491.8 ns/rec  PASS
+  strong   omp-simd          medium         T=8     3.0617 GB/s    244.5 ns/rec  PASS
+  strong   omp-simd          medium         T=16    5.7893 GB/s    129.3 ns/rec  PASS
+  strong   simdjson-dom-omp  medium         T=1     0.6151 GB/s   1217.2 ns/rec  PASS
+  strong   simdjson-dom-omp  medium         T=2     1.2245 GB/s    611.4 ns/rec  PASS
+  strong   simdjson-dom-omp  medium         T=4     2.4599 GB/s    304.4 ns/rec  PASS
+  strong   simdjson-dom-omp  medium         T=8     4.8512 GB/s    154.3 ns/rec  PASS
+  strong   simdjson-dom-omp  medium         T=16    9.7800 GB/s     76.6 ns/rec  PASS
+  strong   omp-scalar        numbers        T=1     0.2508 GB/s   5223.1 ns/rec  PASS
+  strong   omp-scalar        numbers        T=2     0.4963 GB/s   2639.5 ns/rec  PASS
+  strong   omp-scalar        numbers        T=4     0.9865 GB/s   1327.8 ns/rec  PASS
+  strong   omp-scalar        numbers        T=8     1.9816 GB/s    661.0 ns/rec  PASS
+  strong   omp-scalar        numbers        T=16    2.6410 GB/s    496.0 ns/rec  PASS
+  strong   omp-simd          numbers        T=1     0.3558 GB/s   3681.3 ns/rec  PASS
+  strong   omp-simd          numbers        T=2     0.7069 GB/s   1852.9 ns/rec  PASS
+  strong   omp-simd          numbers        T=4     1.4246 GB/s    919.5 ns/rec  PASS
+  strong   omp-simd          numbers        T=8     2.8841 GB/s    454.2 ns/rec  PASS
+  strong   omp-simd          numbers        T=16    5.8035 GB/s    225.7 ns/rec  PASS
+  strong   simdjson-dom-omp  numbers        T=1     0.5611 GB/s   2334.3 ns/rec  PASS
+  strong   simdjson-dom-omp  numbers        T=2     1.1187 GB/s   1170.9 ns/rec  PASS
+  strong   simdjson-dom-omp  numbers        T=4     2.2460 GB/s    583.2 ns/rec  PASS
+  strong   simdjson-dom-omp  numbers        T=8     4.4516 GB/s    294.3 ns/rec  PASS
+  strong   simdjson-dom-omp  numbers        T=16    8.9339 GB/s    146.6 ns/rec  PASS
+  strong   omp-scalar        strings-utf8   T=1     0.2691 GB/s   2054.5 ns/rec  PASS
+  strong   omp-scalar        strings-utf8   T=2     0.5270 GB/s   1048.8 ns/rec  PASS
+  strong   omp-scalar        strings-utf8   T=4     1.0536 GB/s    524.7 ns/rec  PASS
+  strong   omp-scalar        strings-utf8   T=8     1.5438 GB/s    358.1 ns/rec  PASS
+  strong   omp-scalar        strings-utf8   T=16    4.1541 GB/s    133.1 ns/rec  PASS
+  strong   omp-simd          strings-utf8   T=1     0.4202 GB/s   1315.6 ns/rec  PASS
+  strong   omp-simd          strings-utf8   T=2     0.8121 GB/s    680.7 ns/rec  PASS
+  strong   omp-simd          strings-utf8   T=4     1.6145 GB/s    342.4 ns/rec  PASS
+  strong   omp-simd          strings-utf8   T=8     3.2703 GB/s    169.0 ns/rec  PASS
+  strong   omp-simd          strings-utf8   T=16    6.5864 GB/s     83.9 ns/rec  PASS
+  strong   simdjson-dom-omp  strings-utf8   T=1     1.0637 GB/s    519.7 ns/rec  PASS
+  strong   simdjson-dom-omp  strings-utf8   T=2     2.1174 GB/s    261.1 ns/rec  PASS
+  strong   simdjson-dom-omp  strings-utf8   T=4     4.2514 GB/s    130.0 ns/rec  PASS
+  strong   simdjson-dom-omp  strings-utf8   T=8     8.4698 GB/s     65.3 ns/rec  PASS
+  strong   simdjson-dom-omp  strings-utf8   T=16   16.8740 GB/s     32.8 ns/rec  PASS
+  strong   omp-scalar        large          T=16    4.6548 GB/s   1416.7 ns/rec  PASS
+  strong   omp-simd          large          T=16    5.8278 GB/s   1131.5 ns/rec  PASS
+  strong   simdjson-dom-omp  large          T=16   11.5669 GB/s    570.1 ns/rec  PASS
+  strong   omp-scalar        strings-ascii  T=16    4.4221 GB/s    205.2 ns/rec  PASS
+  strong   omp-simd          strings-ascii  T=16    7.4029 GB/s    122.6 ns/rec  PASS
+  strong   simdjson-dom-omp  strings-ascii  T=16   13.6021 GB/s     66.7 ns/rec  PASS
+  strong   omp-scalar        float17        T=16    2.6461 GB/s    602.4 ns/rec  PASS
+  strong   omp-simd          float17        T=16    2.6551 GB/s    600.3 ns/rec  PASS
+  strong   simdjson-dom-omp  float17        T=16    9.7936 GB/s    162.8 ns/rec  PASS
+  strong   omp-scalar        deep           T=16    3.2014 GB/s    178.1 ns/rec  PASS
+  strong   omp-simd          deep           T=16    3.5296 GB/s    161.5 ns/rec  PASS
+  strong   simdjson-dom-omp  deep           T=16    7.0945 GB/s     80.4 ns/rec  PASS
+== E4 weak scaling
+  weak     omp-scalar        small          T=1     0.3187 GB/s    461.6 ns/rec  PASS
+  weak     omp-scalar        small          T=2     0.6132 GB/s    239.9 ns/rec  PASS
+  weak     omp-scalar        small          T=4     1.2314 GB/s    119.4 ns/rec  PASS
+  weak     omp-scalar        small          T=8     2.3240 GB/s     63.3 ns/rec  PASS
+  weak     omp-scalar        small          T=16    4.5049 GB/s     32.6 ns/rec  PASS
+  weak     omp-simd          small          T=1     0.5012 GB/s    293.5 ns/rec  PASS
+  weak     omp-simd          small          T=2     0.9690 GB/s    151.8 ns/rec  PASS
+  weak     omp-simd          small          T=4     1.8971 GB/s     77.5 ns/rec  PASS
+  weak     omp-simd          small          T=8     3.7334 GB/s     39.4 ns/rec  PASS
+  weak     omp-simd          small          T=16    6.6632 GB/s     22.1 ns/rec  PASS
+  weak     omp-scalar        medium         T=1     0.2568 GB/s   2915.1 ns/rec  PASS
+  weak     omp-scalar        medium         T=2     0.4914 GB/s   1523.5 ns/rec  PASS
+  weak     omp-scalar        medium         T=4     0.9973 GB/s    750.7 ns/rec  PASS
+  weak     omp-scalar        medium         T=8     2.0162 GB/s    371.3 ns/rec  PASS
+  weak     omp-scalar        medium         T=16    3.4088 GB/s    219.6 ns/rec  PASS
+  weak     omp-simd          medium         T=1     0.3995 GB/s   1874.4 ns/rec  PASS
+  weak     omp-simd          medium         T=2     0.7475 GB/s   1001.6 ns/rec  PASS
+  weak     omp-simd          medium         T=4     1.5132 GB/s    494.8 ns/rec  PASS
+  weak     omp-simd          medium         T=8     2.4498 GB/s    305.6 ns/rec  PASS
+  weak     omp-simd          medium         T=16    6.0946 GB/s    122.8 ns/rec  PASS
+== E5 chunk size sensitivity
+  chunk    omp-simd          small          T=16    7.2327 GB/s     20.3 ns/rec  PASS
+  chunk    omp-simd          small          T=16    7.5015 GB/s     19.6 ns/rec  PASS
+  chunk    omp-simd          small          T=16    6.9174 GB/s     21.3 ns/rec  PASS
+  chunk    omp-simd          small          T=16    6.8863 GB/s     21.4 ns/rec  PASS
+  chunk    omp-simd          small          T=16    6.1806 GB/s     23.8 ns/rec  PASS
+  chunk    omp-simd          small          T=16    6.1537 GB/s     23.9 ns/rec  PASS
+  chunk    omp-simd          small          T=16    7.3481 GB/s     20.0 ns/rec  PASS
+  chunk    omp-simd          small          T=16    6.2770 GB/s     23.4 ns/rec  PASS
+== E6 memory bandwidth
+done: 1064 PASS, 0 FAIL -> results/arc-318558/measurements.csv

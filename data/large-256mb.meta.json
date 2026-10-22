@@ -1,0 +1,11 @@
+{
+  "workload": "large",
+  "seed": 1,
+  "size_mb": 256,
+  "bytes": 268440118,
+  "records": 40708,
+  "avg_record_bytes": 6594.3,
+  "generator_version": 1,
+  "workers": 4,
+  "file": "large-256mb.ndjson"
+}

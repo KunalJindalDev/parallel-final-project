@@ -1,0 +1,24 @@
+g++ -o src/main_bench.omp.o -c -O3 -std=c++17 -g -Wall -Wextra -I./include -I./third_party -fopenmp src/main_bench.cpp
+g++ -o src/simdjson_ref.omp.o -c -O3 -std=c++17 -g -Wall -Wextra -I./include -I./third_party -fopenmp src/simdjson_ref.cpp
+g++ -o src/common.serial.o -c -O3 -std=c++17 -g -Wall -Wextra -I./include -I./third_party src/common.cpp
+g++ -o src/number.serial.o -c -O3 -std=c++17 -g -Wall -Wextra -I./include -I./third_party src/number.cpp
+g++ -o src/strings.serial.o -c -O3 -std=c++17 -g -Wall -Wextra -I./include -I./third_party src/strings.cpp
+g++ -o src/stage1_scalar.serial.o -c -O3 -std=c++17 -g -Wall -Wextra -I./include -I./third_party src/stage1_scalar.cpp
+g++ -o src/stage2.serial.o -c -O3 -std=c++17 -g -Wall -Wextra -I./include -I./third_party src/stage2.cpp
+g++ -o src/stage1_avx2.simd.o -c -O3 -std=c++17 -g -Wall -Wextra -I./include -I./third_party -fopenmp -march=native src/stage1_avx2.cpp
+g++ -o src/ndjson.omp.o -c -O3 -std=c++17 -g -Wall -Wextra -I./include -I./third_party -fopenmp src/ndjson.cpp
+g++ -O3 -std=c++17 -DNDEBUG -c third_party/simdjson.cpp -o third_party/simdjson.o
+g++ -O3 -g -fopenmp -o bench_ndjson src/main_bench.omp.o src/simdjson_ref.omp.o src/common.serial.o src/number.serial.o src/strings.serial.o src/stage1_scalar.serial.o src/stage2.serial.o src/stage1_avx2.simd.o src/ndjson.omp.o third_party/simdjson.o -lm
+g++ -o tests/test_parser.omp.o -c -O3 -std=c++17 -g -Wall -Wextra -I./include -I./third_party -fopenmp tests/test_parser.cpp
+g++ -O3 -g -fopenmp -o test_parser tests/test_parser.omp.o src/simdjson_ref.omp.o src/common.serial.o src/number.serial.o src/strings.serial.o src/stage1_scalar.serial.o src/stage2.serial.o src/stage1_avx2.simd.o src/ndjson.omp.o third_party/simdjson.o -lm
+gcc -O3 -fopenmp -march=native -o stream tools/stream.c -lm
+$ /usr/bin/python3 '/home/kjindal/Final Project/tools/gen_ndjson.py' --size-mb 2048 --out /tmp/fastjson-data-kjindal --workers 16 --workload small --workload medium --workload large --workload strings-ascii --workload strings-utf8 --workload numbers --workload float17 --workload deep
+/tmp/fastjson-data-kjindal/small-2048mb.ndjson: 14600593 records, 2147.5 MB, avg 147.1 B, 18.7s
+/tmp/fastjson-data-kjindal/medium-2048mb.ndjson: 2868239 records, 2147.5 MB, avg 748.7 B, 14.7s
+/tmp/fastjson-data-kjindal/large-2048mb.ndjson: 325664 records, 2147.5 MB, avg 6594.3 B, 12.5s
+/tmp/fastjson-data-kjindal/strings-ascii-2048mb.ndjson: 2366863 records, 2147.5 MB, avg 907.3 B, 6.7s
+/tmp/fastjson-data-kjindal/strings-utf8-2048mb.ndjson: 3884835 records, 2147.5 MB, avg 552.8 B, 10.9s
+/tmp/fastjson-data-kjindal/numbers-2048mb.ndjson: 1639459 records, 2147.5 MB, avg 1309.9 B, 15.0s
+/tmp/fastjson-data-kjindal/float17-2048mb.ndjson: 1347295 records, 2147.5 MB, avg 1593.9 B, 9.6s
+/tmp/fastjson-data-kjindal/deep-2048mb.ndjson: 3766948 records, 2147.5 MB, avg 570.1 B, 10.7s
+python benchmark skipped: no numpy/pybind11 on node

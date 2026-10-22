@@ -1,0 +1,12 @@
+threads=1
+copy      20.04 GB/s
+scale     19.54 GB/s
+add       21.82 GB/s
+triad     21.90 GB/s
+checksum 8.45754e+11
+threads=16
+copy      92.72 GB/s
+scale     89.86 GB/s
+add       97.26 GB/s
+triad     98.85 GB/s
+checksum 8.45754e+11

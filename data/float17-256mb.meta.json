@@ -1,0 +1,11 @@
+{
+  "workload": "float17",
+  "seed": 1,
+  "size_mb": 256,
+  "bytes": 268439059,
+  "records": 168413,
+  "avg_record_bytes": 1593.9,
+  "generator_version": 1,
+  "workers": 4,
+  "file": "float17-256mb.ndjson"
+}

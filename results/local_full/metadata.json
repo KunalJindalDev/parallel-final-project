@@ -1,0 +1,141 @@
+{
+  "preset": "full",
+  "arguments": {
+    "preset": "full",
+    "data": "/workspaces/Fall-2026/Parallel Systems/Final Project/data",
+    "out": "results/local_full",
+    "threads": null,
+    "repeats": null,
+    "size_mb": null,
+    "workloads": null,
+    "gen_workers": 4,
+    "skip_build": false,
+    "omp_places": null
+  },
+  "size_mb": 256,
+  "repeats": 5,
+  "threads": [
+    1,
+    2,
+    4
+  ],
+  "host": "codespaces-1c2edd",
+  "commit": "a3640497ad3243abb5eff0cb8965af9510abe3d5",
+  "omp_env": {
+    "OMP_DYNAMIC": "FALSE",
+    "OMP_PLACES": "cores",
+    "OMP_PROC_BIND": "close"
+  },
+  "cpu": {
+    "Model name": "AMD EPYC 7763 64-Core Processor",
+    "CPU(s)": "4",
+    "Thread(s) per core": "2",
+    "Core(s) per socket": "2",
+    "Socket(s)": "1",
+    "L2 cache": "1 MiB",
+    "L3 cache": "32 MiB",
+    "Flags": "fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good nopl tsc_reliable nonstop_tsc cpuid extd_apicid aperfmperf tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy svm cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 xsaves user_shstk clzero xsaveerptr rdpru arat npt nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold v_vmsave_vmload umip vaes vpclmulqdq rdpid fsrm"
+  },
+  "datasets": {
+    "small": {
+      "workload": "small",
+      "seed": 1,
+      "size_mb": 256,
+      "bytes": 268435673,
+      "records": 1825135,
+      "avg_record_bytes": 147.1,
+      "generator_version": 1,
+      "workers": 4,
+      "file": "small-256mb.ndjson"
+    },
+    "medium": {
+      "workload": "medium",
+      "seed": 1,
+      "size_mb": 256,
+      "bytes": 268437097,
+      "records": 358539,
+      "avg_record_bytes": 748.7,
+      "generator_version": 1,
+      "workers": 4,
+      "file": "medium-256mb.ndjson"
+    },
+    "large": {
+      "workload": "large",
+      "seed": 1,
+      "size_mb": 256,
+      "bytes": 268440118,
+      "records": 40708,
+      "avg_record_bytes": 6594.3,
+      "generator_version": 1,
+      "workers": 4,
+      "file": "large-256mb.ndjson"
+    },
+    "strings-ascii": {
+      "workload": "strings-ascii",
+      "seed": 1,
+      "size_mb": 256,
+      "bytes": 268437458,
+      "records": 295893,
+      "avg_record_bytes": 907.2,
+      "generator_version": 1,
+      "workers": 4,
+      "file": "strings-ascii-256mb.ndjson"
+    },
+    "strings-utf8": {
+      "workload": "strings-utf8",
+      "seed": 1,
+      "size_mb": 256,
+      "bytes": 268436664,
+      "records": 485610,
+      "avg_record_bytes": 552.8,
+      "generator_version": 1,
+      "workers": 4,
+      "file": "strings-utf8-256mb.ndjson"
+    },
+    "numbers": {
+      "workload": "numbers",
+      "seed": 1,
+      "size_mb": 256,
+      "bytes": 268437880,
+      "records": 204931,
+      "avg_record_bytes": 1309.9,
+      "generator_version": 1,
+      "workers": 4,
+      "file": "numbers-256mb.ndjson"
+    },
+    "float17": {
+      "workload": "float17",
+      "seed": 1,
+      "size_mb": 256,
+      "bytes": 268439059,
+      "records": 168413,
+      "avg_record_bytes": 1593.9,
+      "generator_version": 1,
+      "workers": 4,
+      "file": "float17-256mb.ndjson"
+    },
+    "deep": {
+      "workload": "deep",
+      "seed": 1,
+      "size_mb": 256,
+      "bytes": 268436689,
+      "records": 470869,
+      "avg_record_bytes": 570.1,
+      "generator_version": 1,
+      "workers": 4,
+      "file": "deep-256mb.ndjson"
+    }
+  },
+  "sha256": {
+    "common.cpp": "7fede27c7f0c33e4010e680d75106cfc65525d135454152a5ae14311d5b3bfd2",
+    "main_bench.cpp": "4b6b26b3a28a53dc9dd5c66908b43e0885657cc9fa746bb9603a2678b785fa50",
+    "ndjson.cpp": "24b0baa099127cce3a1edc5c1d2497ebdcd744bc103db14f7c29c1538a94032b",
+    "number.cpp": "9ecbfa675d51e6cec7549fd2d198d8d124f66bbfa11eec5a1d1c3e00c7c7df49",
+    "py_fastjson.cpp": "cf7e32053c338115c12ff60a5c2cf49153901e92eb6b3a0ad9a19d8511605fdf",
+    "simdjson_ref.cpp": "ebb7e10ffec21caf452c29e2315d2e3dccccaca2ed1f701648523468c24a8a20",
+    "stage1_avx2.cpp": "88d64858d303a6e57216cf3179ee9adda3d6bbbd150f4eb86a369ae3b8728682",
+    "stage1_scalar.cpp": "a197b3b0149c305ca9659d1bfd82c6e797533cf92da5b99f427d7be3a7d76d2c",
+    "stage2.cpp": "bee30541c20a3dc111fe07467b4bfdc6bff2ce264d1de5f30b3bda9a821920ef",
+    "strings.cpp": "c242b0bb8eeac5a81779dbee14e47bd5492f363f79dea83f291c49c7fa4140e9"
+  }
+}

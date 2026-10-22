@@ -1,0 +1,7 @@
+*.o
+build/
+slurm-*.out
+data/*.ndjson
+*.so
+test_parser
+bench_ndjson

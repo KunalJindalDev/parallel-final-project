@@ -1,0 +1,9 @@
+pybind11>=2.12
+numpy>=1.26
+pandas>=2.0
+matplotlib>=3.7
+pytest>=7
+tabulate>=0.9
+# optional extra comparison point in scripts/bench_python.py:
+# orjson
+reportlab>=4  # scripts/md2pdf.py
